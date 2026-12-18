@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putzhack – Meine Putz-Liste</title>
+<meta name="description" content="Die Putzmittel und Werkzeuge, die wir in der Gebäudereinigung wirklich benutzen. Nummeriert wie in den Reels.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --gruen:#1d5c4d; --mint:#e9f2ee; --orange:#b5601a; --text:#22302c; --grau:#51625d; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:17px/1.5 "Avenir Next","Helvetica Neue",Arial,sans-serif; color:var(--text); background:var(--mint); }
+  .wrap { max-width:520px; margin:0 auto; padding:28px 18px 40px; }
+  header { text-align:center; margin-bottom:22px; }
+  .logo { width:72px; height:72px; border-radius:50%; background:var(--gruen); color:#fff; display:grid; place-items:center;
+          font-weight:700; font-size:1.6rem; margin:0 auto 12px; }
+  h1 { font-size:1.6rem; color:var(--gruen); }
+  header p { color:var(--grau); margin-top:4px; }
+  .hinweis { font-size:.8rem; color:var(--grau); text-align:center; margin:0 0 18px; }
+  .ebook { display:block; background:var(--gruen); color:#fff; text-decoration:none; border-radius:12px; padding:16px 18px; margin-bottom:22px; }
+  .ebook b { display:block; font-size:1.05rem; }
+  .ebook span { color:#d6e8e1; font-size:.9rem; }
+  h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.06em; color:var(--grau); margin:0 0 10px; }
+  ol { list-style:none; padding:0; display:grid; gap:10px; }
+  li a { display:flex; gap:14px; align-items:center; background:#fff; border-radius:12px; padding:14px 16px;
+         text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  li a:hover, li a:focus-visible { box-shadow:0 0 0 2px var(--orange); outline:none; }
+  .nr { flex:none; width:38px; height:38px; border-radius:50%; background:var(--orange); color:#fff; display:grid; place-items:center; font-weight:700; }
+  .txt b { display:block; }
+  .txt span { color:var(--grau); font-size:.9rem; }
+  footer { margin-top:32px; font-size:.8rem; color:var(--grau); }
+  footer h3 { font-size:.85rem; margin:16px 0 4px; color:var(--text); }
+  footer a { color:var(--gruen); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">P</div>
+    <h1>Putzhack</h1>
+    <p>Putztricks aus der Gebäudereinigung</p>
+  </header>
+
+  <p class="hinweis">Werbung: Alle Produkt-Links sind Affiliate-Links (*). Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Für dich kostet es nichts extra.</p>
+
+  <a class="ebook" href="https://www.etsy.com/listing/4633197227">
+    <b>E-Book: Putzen wie die Profis</b>
+    <span>Der 30-Minuten-Putzplan mit allen Tricks · 9,90 €</span>
+  </a>
+
+  <h2>Meine Liste – Nummer wie im Reel</h2>
+  <ol id="liste"></ol>
+
+  <footer>
+    <h3>Impressum</h3>
+    <p>Angaben gemäß § 5 DDG<br>Edmond Batusha · Putzhack<br>Händelweg 28, 74239 Hardthausen<br>
+       Telefon: 0152 24865219 · E-Mail: <a href="mailto:batushaedmond@gmail.com">batushaedmond@gmail.com</a></p>
+    <h3>Datenschutz</h3>
+    <p>Diese Seite setzt keine Cookies und nutzt keine Analyse-Tools. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse) in Server-Logs. Klickst du einen Produkt-Link, gelangst du zu Amazon; dort gilt die Datenschutzerklärung von Amazon, und Amazon kann Cookies setzen, um den Kauf meinem Partnerkonto zuzuordnen.</p>
+  </footer>
+</div>
+
+<script>
+  // Nach der Anmeldung bei Amazon PartnerNet deine Partner-ID hier eintragen, z. B. "putzhack-21".
+  const PARTNER_TAG = "";
+  // shortcut: Suchlinks statt fester Produkte; sobald du die echten Produkte kennst, bei "link" den Amazon-Produktlink eintragen.
+  const PRODUKTE = [
+    { name: "Mikrofasertücher in 4 Farben", wofuer: "Rot WC · Gelb Bad · Blau Wohnen · Grün Küche", suche: "mikrofasertücher 4 farben reinigung" },
+    { name: "Duschabzieher", wofuer: "Nach jedem Duschen – nie wieder Kalk", suche: "duschabzieher edelstahl" },
+    { name: "Fensterabzieher + Einwascher", wofuer: "Fenster ohne Streifen", suche: "fensterabzieher einwascher set" },
+    { name: "Saurer Sanitärreiniger", wofuer: "Bad, Kalk, Urinstein", suche: "dr schnell sanitärreiniger" },
+    { name: "Zitronensäure", wofuer: "Wasserkocher, Perlator, Armaturen", suche: "zitronensäure pulver" },
+    { name: "Natron", wofuer: "Backofen ohne Schrubben, Gerüche", suche: "natron pulver haushalt" },
+    { name: "Gallseife", wofuer: "Flecken auf Textilien", suche: "gallseife" },
+    { name: "Weißes Pad", wofuer: "Ceranfeld, kratzt nicht", suche: "weißes reinigungspad kratzfrei" },
+    { name: "Ceranfeld-Schaber", wofuer: "Eingebranntes runter", suche: "ceranfeldschaber" },
+    { name: "Putzkiste mit Griff", wofuer: "Alles in einer Hand", suche: "putzkiste mit griff" },
+  ];
+
+  const tag = PARTNER_TAG ? "tag=" + encodeURIComponent(PARTNER_TAG) : "";
+  const url = p => p.link
+    ? p.link + (tag ? (p.link.includes("?") ? "&" : "?") + tag : "")
+    : "https://www.amazon.de/s?k=" + encodeURIComponent(p.suche) + (tag ? "&" + tag : "");
+
+  document.getElementById("liste").innerHTML = PRODUKTE.map((p, i) => `
+    <li><a href="${url(p)}" rel="sponsored nofollow noopener" target="_blank">
+      <span class="nr">${i + 1}</span>
+      <span class="txt"><b>${p.name} *</b><span>${p.wofuer}</span></span>
+    </a></li>`).join("");
+</script>
+</body>
+</html>
